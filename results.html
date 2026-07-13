@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Results</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: linear-gradient(135deg, #ea66d2 0%, #a24b67 100%);
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px 0;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    h1 { 
+      color: white;
+      font-size: 2.5em;
+      font-weight: 700;
+      margin: 20px 0 30px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 2px;
+    }
+    
+    .max-msg { 
+      color: #fff3cd; 
+      font-size: 1.8em; 
+      font-weight: 600;
+      margin-bottom: 30px; 
+      background: rgba(255, 193, 7, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 193, 7, 0.3);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .avg-table-container {
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    th, td {
+      padding: 15px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    th { 
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9em;
+    }
+    
+    .avg-table th { 
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: white;
+    }
+    
+    td {
+      background: white;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    
+    tr:hover td {
+      background: rgba(102, 126, 234, 0.05);
+    }
+    
+    .correct-row td { 
+      background: linear-gradient(135deg, #d4edda, #c3e6cb) !important;
+      color: #155724;
+      font-weight: 600;
+    }
+    
+    .correct-row:hover td {
+      background: linear-gradient(135deg, #c3e6cb, #b6dfbd) !important;
+    }
+    
+    /* Styles for clickable names */
+    .player-name-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    }
+    
+    .player-name-link:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 35px;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+      font-size: 1.1em;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(40, 167, 69, 0.4);
+      background: linear-gradient(135deg, #218838, #1dd1a1);
+    }
+    
+    .btn.disabled {
+      background: linear-gradient(135deg, #6c757d, #adb5bd);
+      pointer-events: none;
+      box-shadow: 0 5px 15px rgba(108, 117, 125, 0.2);
+      opacity: 0.7;
+    }
+    
+    .btn:active {
+      transform: translateY(-1px);
+    }
+    
+    /* Responsive design */
+    @media (max-width: 1200px) {
+      table {
+        font-size: 0.9em;
+      }
+      
+      th, td {
+        padding: 12px 8px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+      
+      .container {
+        padding: 0 15px;
+      }
+      
+      .table-container {
+        padding: 20px;
+        overflow-x: auto;
+      }
+      
+      table {
+        min-width: 800px;
+        font-size: 0.8em;
+      }
+      
+      th, td {
+        padding: 10px 6px;
+      }
+      
+      .player-name-link {
+        padding: 6px 12px;
+        font-size: 0.9em;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6em;
+      }
+      
+      .max-msg {
+        font-size: 1.4em;
+        padding: 15px;
+      }
+      
+      table {
+        font-size: 0.7em;
+      }
+      
+      th, td {
+        padding: 8px 4px;
+      }
+    }
+    
+    /* Score highlighting */
+    .high-score {
+      background: linear-gradient(135deg, #ffd700, #ffed4a) !important;
+      color: #b45309;
+      font-weight: 700;
+    }
+    
+    .medium-score {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6) !important;
+      color: white;
+      font-weight: 600;
+    }
+    
+    .low-score {
+      background: linear-gradient(135deg, #f87171, #ef4444) !important;
+      color: white;
+      font-weight: 600;
+    }
+    
+    /* Table section headers */
+    .section-title {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 15px;
+      border-radius: 15px;
+      margin: 40px 0 20px 0;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Game Results</h1>
+
+    {% if max_reached %}
+      <div class="max-msg">🎉 Max rounds reached!</div>
+    {% endif %}
+
+    <!-- Original Results Table -->
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Level</th>
+          <th>Time</th>
+          <th>Accuracy</th>
+          <th>Correct</th>
+          <th>Wrong</th>
+          <th>Score</th>
+          <th>Suggestion</th>
+          <th>Date</th>
+        </tr>
+        {% for p in players %}
+        <tr {% if p.accuracy|float == 100 %}class="correct-row"{% endif %}>
+          <td>{{ p.name }}</td>
+          <td>{{ p.level }}</td>
+          <td>{{ p.time_taken }}</td>
+          <td>{{ p.accuracy }}</td>
+          <td>{{ p.correct }}</td>
+          <td>{{ p.wrong }}</td>
+          <td>{{ p.score }}</td>
+          <td>{{ p.suggestion }}</td>
+          <td>{{ p.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <!-- Average Table -->
+    <h1>📈 Player Averages</h1>
+    <div class="table-container avg-table-container">
+      <table class="avg-table">
+        <tr>
+          <th>Name</th>
+          <th>Average Time</th>
+          <th>Average Accuracy</th>
+          <th>Average Score</th>
+          <th>Total Correct</th>
+          <th>Total Wrong</th>
+        </tr>
+        {% for name, avg in averages.items() %}
+        <tr>
+          <td><a href="/feedback/{{ name }}" class="player-name-link">{{ name }}</a></td>
+          <td>{{ avg.avg_time }}</td>
+          <td>{{ avg.avg_accuracy }}</td>
+          <td>{{ avg.avg_score }}</td>
+          <td>{{ avg.correct_count }}</td>
+          <td>{{ avg.wrong_count }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <a href="/next_player" class="btn {% if max_reached %}disabled{% endif %}">➡️ Next Player</a>
+  </div>
+</body>
+</html>

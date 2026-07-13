@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multisensory Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff6ec4, #7873f5, #17ead9, #fce38a);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 50px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      max-width: 400px;
+      width: 90%;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #ff6ec4, #7873f5, #17ead9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+
+    form input[type="text"] {
+      padding: 14px;
+      width: 80%;
+      margin: 15px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      background: #222;
+      color: #fff;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+      transition: box-shadow 0.3s;
+    }
+
+    form input[type="text"]:focus {
+      box-shadow: 0 0 12px #17ead9;
+    }
+
+    form input[type="submit"] {
+      padding: 14px 40px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 15px rgba(221, 36, 118, 0.6);
+    }
+
+    form input[type="submit"]:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(221, 36, 118, 0.8);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Multisensory Game</h1>
+    <form method="POST" action="/enter_name">
+      <!-- ✅ Only name field kept -->
+      <input type="text" name="name" placeholder="Enter your name" required>
+      <br>
+      <input type="submit" value="Start Game">
+    </form>
+  </div>
+</body>
+</html>

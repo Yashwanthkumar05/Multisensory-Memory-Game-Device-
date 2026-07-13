@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback for {{ player_name }}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px 0;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .player-title {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .player-title h1 {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .performance-indicator {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9em;
+      margin-left: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    
+    .excellent { 
+      background: linear-gradient(135deg, #11998e, #38ef7d); 
+      color: white; 
+    }
+    .good { 
+      background: linear-gradient(135deg, #ffecd2, #fcb69f); 
+      color: #8b4513; 
+    }
+    .needs-improvement { 
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24); 
+      color: white; 
+    }
+
+    .debug-info {
+      background: rgba(255, 243, 205, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 234, 167, 0.5);
+      padding: 20px;
+      margin: 30px 0;
+      border-radius: 15px;
+      font-size: 14px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 30px 0;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: left;
+    }
+    
+    .stats-card h2 {
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .stats-card h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .stat-item {
+      background: linear-gradient(135deg, #f8f9ff, #e6f2ff);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      border-left: 5px solid;
+      border-image: linear-gradient(135deg, #667eea, #764ba2) 1;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .stat-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stat-value {
+      font-size: 2.5em;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      color: #6c757d;
+      font-size: 0.95em;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .feedback-box {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 40px;
+      margin: 30px 0;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: left;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feedback-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    
+    .feedback-box h2 { 
+      text-align: center; 
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 1.8em;
+      font-weight: 600;
+      position: relative;
+    }
+    
+    .feedback-box h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+    
+    pre { 
+      white-space: pre-wrap; 
+      word-wrap: break-word; 
+      font-family: 'Inter', sans-serif;
+      line-height: 1.8;
+      margin: 0;
+      color: #34495e;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 35px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+      background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    }
+    
+    .btn:active {
+      transform: translateY(-1px);
+    }
+    
+    /* Floating elements animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .stats-card {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .feedback-box {
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .player-title h1 {
+        font-size: 1.8em;
+      }
+      
+      .performance-indicator {
+        display: block;
+        margin: 15px auto 0;
+        text-align: center;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 0 15px;
+      }
+      
+      .stats-card, .feedback-box {
+        padding: 25px;
+      }
+    }
+    
+    /* Glassmorphism effects */
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="player-title">
+      <h1>📊 Feedback for {{ player_name }}
+        <span class="performance-indicator 
+          {% if player_avg.avg_score >= 85 %}excellent
+          {% elif player_avg.avg_score >= 70 %}good
+          {% else %}needs-improvement{% endif %}">
+          {% if player_avg.avg_score >= 85 %}Excellent
+          {% elif player_avg.avg_score >= 70 %}Good
+          {% else %}Needs Improvement{% endif %}
+        </span>
+      </h1>
+    </div>
+
+    <!-- DEBUG INFO - Remove this after it works -->
+    <div class="debug-info">
+      <strong>🔍 Debug Information:</strong><br>
+      Player Name: {{ player_name }}<br>
+      Games Count: {{ game_count }}<br>
+      Avg Score: {{ player_avg.avg_score }}<br>
+      Correct Count: {{ player_avg.correct_count }}<br>
+      Wrong Count: {{ player_avg.wrong_count }}<br>
+      Raw Data: {{ player_avg }}
+    </div>
+
+    <div class="stats-card">
+      <h2>📈 Performance Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">{{ player_avg.avg_score }}%</div>
+          <div class="stat-label">Average Score</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ player_avg.avg_accuracy }}</div>
+          <div class="stat-label">Average Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ player_avg.avg_time }}</div>
+          <div class="stat-label">Average Time</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ player_avg.correct_count if player_avg.correct_count is not none else 0 }}</div>
+          <div class="stat-label">Total Correct</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ player_avg.wrong_count if player_avg.wrong_count is not none else 0 }}</div>
+          <div class="stat-label">Total Wrong</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ game_count }}</div>
+          <div class="stat-label">Games Played</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-box">
+      <h2>🧠 Personalized Cognitive Health Feedback</h2>
+      <pre>
+      {% if player_avg.avg_score >= 85 %}
+Excellent performance, {{ player_name }}! Your cognitive abilities are performing at a high level.
+
+Maintain healthy habits: Continue staying well-hydrated (even mild dehydration of 1–2% body water can impair cognition) and following a balanced diet (rich in fruits, vegetables, nuts and lean proteins) to support brain health.
+
+Stay active: Keep up regular physical exercise. Aerobic and strength exercise boosts blood flow and neurotrophic factors, enhancing memory and attention. This helps preserve cognitive performance and protects against age-related decline.
+
+Challenge your mind: Engage in mentally stimulating activities (e.g. reading, puzzles, learning new skills). Exercise-induced brain changes improve executive function and memory across all ages.
+
+Prioritize sleep: Ensure consistent, restful sleep (7–9 hours nightly). Adequate sleep is critical for memory consolidation and attention; even one poor night can reduce alertness and problem-solving ability.
+
+Stress management: Continue any stress-reduction practices (relaxation, mindfulness, breaks). A healthy stress level supports focus and prevents cognitive burnout.
+
+Your high performance suggests you're already following many healthy cognitive practices. Keep up the excellent work!
+      {% elif player_avg.avg_score >= 70 %}
+Good work, {{ player_name }}! Your cognitive performance is solid with room for optimization.
+
+Optimize nutrition: Adopt a Mediterranean-style diet rich in antioxidants and omega-3s. Antioxidant-rich foods (olive oil, berries, coffee, nuts) are associated with better memory and slower age-related decline.
+
+Stay hydrated: Drink water regularly throughout the day. Research shows even mild dehydration can measurably slow reaction times and impair mental performance.
+
+Regular exercise: Build on current activity. Moderate-intensity exercise is linked to improved working memory and attention. Habitual exercise reduces dementia risk and supports executive function.
+
+Sleep hygiene: Maintain a consistent sleep schedule. Good sleep enhances cognitive abilities, while chronic sleep loss leads to reduced attention span and concentration. Aim for uninterrupted nightly rest.
+
+Limit screen fatigue: Take regular breaks from screens (especially at night). High screen time has been linked to slower information processing and poorer memory and attention scores. Establish "no-screen" wind-down routines.
+
+Monitor stress and mood: Manage workload and stress. Excess stress or early burnout can subtly erode focus and memory. If feeling mentally exhausted or inattentive, consider stress-relief strategies or counseling.
+
+With some focused improvements in these areas, you can likely boost your performance to the excellent range!
+      {% elif player_avg.avg_score >= 50 %}
+{{ player_name }}, there's significant potential for improvement in your cognitive performance.
+
+Improve diet: Focus on foods high in polyphenols and healthy fats. Studies find that people who eat more olive oil, nuts, fruits and vegetables perform better on memory and attention tests.
+
+Hydration: Make hydration a priority. Consistent water intake can sharpen alertness and reaction speed. Even 1% dehydration impairs performance.
+
+Increase physical activity: Aim for daily exercise (brisk walking, cycling, strength training). Physical activity enhances brain blood flow and stimulates factors (BDNF) that improve memory and processing speed. Regular exercise also prevents age-related decline.
+
+Optimize sleep: Ensure 7–9 hours of quality sleep nightly. Sleep strengthens learning and executive function; inadequate sleep leads to poorer concentration and decision-making. Consider a calming bedtime routine.
+
+Reduce screen/time strain: Actively limit screen exposure, particularly before bedtime. Excessive screen use is associated with lower cognitive scores in speed, working memory and attention. Replace some screen time with relaxation or physical breaks.
+
+Stress reduction: Proactively address stress. Chronic work or life stress (burnout) is known to degrade executive control and attention. Practice relaxation techniques (deep breathing, mindfulness, brief walks) to restore focus.
+
+Engage your brain: Use mental exercises (puzzles, memory games, new hobbies) to boost cognitive "fitness." Mental training alongside healthy habits can elevate performance toward the good/excellent range.
+
+Focus on implementing 2-3 of these strategies consistently, and you should see improvement in future assessments!
+      {% else %}
+{{ player_name }}, your current performance suggests significant cognitive challenges that warrant attention.
+
+Medical evaluation: A score in this range signals significant slowing of speed or accuracy. We recommend discussing this result with a healthcare provider. Persistent attentional difficulties or mental fatigue may warrant screening for conditions like ADHD or chronic stress. In older adults, note that slower reaction times significantly increase risk of future dementia; early evaluation can guide prevention.
+
+Hydration and nutrition: Adopt rigorous hydration and dietary improvements. Drink plenty of water throughout the day (dehydration of even 1–2% impairs cognition). Eat a brain-healthy diet rich in fruits, vegetables, fish and nuts to supply antioxidants that support cognition.
+
+Structured exercise: Establish a daily exercise routine. Both aerobic and resistance training have profound benefits for brain health – improving processing speed, memory, and reducing anxiety. Start gradually if needed, but strive for at least 150 minutes of moderate activity per week.
+
+Strict sleep routine: Prioritize consistent, adequate sleep. Chronic sleep loss greatly impairs attention, memory and problem-solving. Create a regular bedtime, limit caffeine late in the day, and ensure a restful sleep environment.
+
+Limit screens & breaks: Enforce strict limits on screens (phones/computers/tablets), especially before bed. Excess screen time can cause mental fatigue and lower cognitive scores. Take frequent short breaks from any visually demanding tasks.
+
+Stress and burnout: Focus on intensive stress reduction. Chronic work or emotional stress can worsen cognitive function. Incorporate relaxation (e.g. meditation, counseling) and ensure adequate rest periods. Monitor for burnout symptoms (persistent fatigue, difficulty concentrating).
+
+Cognitive training & lifestyle: Engage in brain-stimulating activities in small steps: start with simple puzzles, reading or social activities to rebuild confidence. Consider professional guidance (neurocognitive training programs or therapy) to address specific deficits. Regular follow-up testing can track improvements.
+
+Please prioritize professional consultation and implement these lifestyle changes systematically. With dedicated effort, significant improvement is possible.
+      {% endif %}
+      </pre>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="/results" class="btn">⬅️ Back to Results</a>
+    </div>
+  </div>
+</body>
+</html>
